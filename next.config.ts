@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "simpleskill.icons.workers.dev"
+        hostname: "lastfm.freetls.fastly.net"
       }
     ],
     dangerouslyAllowSVG: true

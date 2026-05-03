@@ -1,22 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { Button } from "./ui/button";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
-import {
-  Home,
-  UserCircle,
-  Layout,
-  BookMarked,
-  Mail,
-  Moon,
-  Sun
-} from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Home, UserCircle, Layout, BookMarked, Mail, Moon, Sun } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const items = [
-  { label: "", href: "/", icon: Home },
+  { label: "Home", href: "/", icon: Home, hideLabel: true },
   { label: "About", href: "/about", icon: UserCircle },
   { label: "Works", href: "/works", icon: Layout },
   { label: "Blog", href: "/blog", icon: BookMarked },
@@ -25,88 +18,77 @@ const items = [
 
 export default function Header() {
   const pathname = usePathname();
-  const containerRef = useRef<HTMLDivElement>(null);
-  const itemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
-  const [pillStyle, setPillStyle] = useState({ width: 0, x: 0 });
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const [language, setLanguage] = useState("en");
 
-  useEffect(() => {
-    setMounted(true);
-    const index = items.findIndex(item =>
-      item.href === "/"
-        ? pathname === "/"
-        : pathname.startsWith(item.href)
-    );
-
-    const el = itemRefs.current[index];
-    const container = containerRef.current;
-
-    if (!el || !container) return;
-
-    const elRect = el.getBoundingClientRect();
-    const containerRect = container.getBoundingClientRect();
-
-    setPillStyle({
-      width: elRect.width,
-      x: elRect.left - containerRect.left,
-    });
-  }, [pathname]);
+  useEffect(() => setMounted(true), []);
 
   return (
-    <header className="w-lg shadow-lg shadow-black/40 h-12 border border-white/20 px-2 flex items-center justify-center left-1/2 -translate-x-1/2 top-3 fixed bg-[#D9D9D9] dark:bg-black backdrop-blur-md supports-backdrop-filter:bg-black/10 z-50">
-      <nav
-        ref={containerRef}
-        className="relative flex items-center gap-1"
-      >
-        {/* Pill */}
-        <span
-          className="absolute top-1/2 left-0 h-9 rounded-full dark:bg-white/10 bg-black/10 transition-all duration-300 ease-out -z-10"
-          style={{
-            width: pillStyle.width,
-            transform: `translateX(${pillStyle.x}px) translateY(-50%)`,
-          }}
-        />
+    <div>
+      <header className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
+        <nav className={cn(
+          "flex items-center gap-1 px-2 py-2 rounded-2xl",
+          "border border-black/10 dark:border-white/10",
+          "bg-white/20 dark:bg-neutral-500/20 backdrop-blur-xl",
+          "shadow-[0_8px_32px_0_rgba(0,0,0,0.3)]",
+          "transition-all duration-300"
+        )}>
 
-        {items.map((item, i) => {
-          const Icon = item.icon;
-          const isActive =
-            item.href === "/"
+          {items.map((item, i) => {
+            const Icon = item.icon;
+            const isActive = item.href === "/"
               ? pathname === "/"
               : pathname.startsWith(item.href);
 
-          return (
-            <div key={item.href} className="flex items-center">
-              {/* Divider after Home (before the rest) */}
-              {i === 1 && <div className="w-px h-4 dark:bg-white/20 bg-black mr-1" />}
+            return (
+              <div key={item.href} className="flex items-center">
+                {i === 1 && <div className="w-px h-4 bg-black/10 dark:bg-white/10 mx-1" />}
 
-              <Link
-                href={item.href}
-                ref={el => {
-                  itemRefs.current[i] = el;
-                }}
-                className={`relative z-10 flex items-center justify-center h-9 rounded-full text-sm transition-colors ${item.label ? "px-3 gap-2" : "w-9"
-                  } ${isActive ? "dark:text-white text-black" : "dark:text-white/60 dark:hover:text-white text-black/60 hover:text-black"}`}
-              >
-                <Icon size={20} />
-                {item.label && <span>{item.label}</span>}
-              </Link>
-            </div>
-          );
-        })}
+                <Link
+                  href={item.href}
+                  className={`relative flex items-center justify-center h-10 rounded-xl text-sm font-medium transition-all
+                  ${item.hideLabel ? "w-10" : "px-4 gap-2"} 
+                  ${isActive ? "text-black dark:text-white" : "text-black/70 dark:text-white/60 hover:text-black dark:hover:text-white"}`}
+                  aria-label={item.label}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      className="absolute inset-0 rounded-xl bg-white/80 dark:bg-stone-300/10 shadow-sm border border-white/20"
+                      transition={{ type: "spring", bounce: 0.2, duration: 0.3 }}
+                    />
+                  )}
 
-        {/* Divider before Theme Toggle */}
-        <div className="w-px h-4 dark:bg-white/20 bg-black" />
+                  <Icon size={19} className="relative z-10" />
+                  {!item.hideLabel && <span className="relative z-10">{item.label}</span>}
+                </Link>
+              </div>
+            );
+          })}
 
-        <Button
-          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-          variant="ghost"
-          className="h-9 w-9 rounded-full flex items-center justify-center hover:bg-white/10 transition text-white/60 hover:text-white"
-        >
-          {mounted && (theme === "dark" ? <Moon className="h-5" color="white" /> : <Sun className="h-5" color="black" />)}
-        </Button>
-      </nav>
-    </header>
+          <div className="w-px h-4 bg-black/10 dark:bg-white/10 mx-1" />
 
+          <button
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            className="h-10 w-10 rounded-xl flex items-center justify-center transition-all text-black/60 dark:text-white/60 hover:bg-white/40 dark:hover:bg-white/10"
+          >
+            {mounted && (
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={theme}
+                  initial={{ y: 5, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -5, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  {theme === "dark" ? <Moon size={19} /> : <Sun size={19} />}
+                </motion.div>
+              </AnimatePresence>
+            )}
+          </button>
+        </nav>
+      </header>
+    </div>
   );
 }

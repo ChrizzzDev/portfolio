@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import { ThemeProvider } from "@/components/theme-provider";
 import AuroraBackground from "@/components/AuroraBackground";
 import NowPlaying from "@/components/NowPlaying";
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains-mono', display: 'swap' });
 
@@ -38,6 +39,7 @@ export default function RootLayout({
 
         <AuroraBackground />
         <NowPlaying />
+        <SpeedInsights />
       </body>
     </html>
   );

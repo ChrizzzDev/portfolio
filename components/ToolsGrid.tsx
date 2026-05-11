@@ -83,7 +83,7 @@ export const ToolsGrid = () => {
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.06 }}
+              transition={{ duration: 0.4, delay: index * 0.06, ease: 'easeInOut' }}
               style={{ willChange: "transform, opacity" }}
               className={`
                 group

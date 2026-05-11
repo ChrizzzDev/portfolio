@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+@plugin "@tailwindcss/forms";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -140,6 +142,10 @@
   }
 }
 
+.sidebar-link {
+  @apply inline-flex items-center gap-2 hover:opacity-80 transition-opacity;
+}
+
 .cta-button {
   @apply hover:scale-105 text-lg flex items-center justify-center col-span-1 px-6 h-16 py-3 bg-white/30 dark:bg-neutral-500/10 dark:border-white/5 border border-black/5 backdrop-blur-md rounded-[32px] shadow-lg shadow-black/20 dark:shadow-white/5 duration-300 transition-transform;
 }
@@ -154,4 +160,8 @@
 
 .glass-card {
   @apply bg-white/20 dark:bg-neutral-500/10 backdrop-blur-md rounded-[32px] border border-black/5 p-6 shadow-xl shadow-black/15;
+}
+
+input, textarea {
+  @apply bg-transparent border border-border rounded-md px-3 py-2 focus:outline-none focus:ring-white/10 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
 }

@@ -2,8 +2,8 @@
 import { cn } from "@/lib/utils";
 import { works } from "@/lib/works";
 import {
-    Github,
-    ExternalLink
+    ExternalLink,
+    Icon as LucideIcon,
 } from 'lucide-react';
 
 export default function Works() {
@@ -26,7 +26,7 @@ export default function Works() {
                         <div className="absolute w-full flex justify-end bottom-5 px-16 ">
                             {work.link && (
                                 <a href={work.link.href} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline flex">
-                                    View Project <span className="inline-block ml-2 my-auto">{work.link.to === "github" ? <Github size={18} /> : <ExternalLink size={18} />}</span>
+                                    View Project <span className="inline-block ml-2 my-auto"><ExternalLink size={18} /></span>
                                 </a>
                             )}
                         </div>

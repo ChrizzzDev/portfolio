@@ -20,7 +20,6 @@ export default function Header() {
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-  const [language, setLanguage] = useState("en");
 
   useEffect(() => setMounted(true), []);
 

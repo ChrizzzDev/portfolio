@@ -35,7 +35,7 @@ export default function NowPlaying() {
         >
           <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-linear-to-br from-blue-500/20 to-purple-500/20 flex items-center justify-center">
             {data?.image ? (
-              <Image src={data.image} alt={`${data.artist} - ${data.title}`} width={48} height={48} placeholder="empty" />
+              <Image src={data.image} alt={`${data.artist} - ${data.title}`} width={48} height={48} placeholder="empty" unoptimized />
             ) : (
               <Music className="w-5 h-5 text-blue-400/80" />
             )}

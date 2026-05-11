@@ -1,24 +1,26 @@
+import { posts } from "@/lib/db/schema";
 import { cn } from "@/lib/utils";
+import Link from "next/link"
 
-export default function BlogPostCard({ post }: { post: Post }) {
+export default function BlogPostCard({ post }: { post: typeof posts.$inferSelect & { href: string; image: string } }) {
     return (
-        <a
-            key={post.title}
+        <Link
+            key={post.id}
             href={post.href}
             className={cn(
                 "group block rounded-[32px] border transition-all duration-300",
                 "dark:border-white/10 dark:bg-neutral-500/10 dark:backdrop-blur-2xl",
                 "border-black/5 bg-white/40 backdrop-blur-2xl shadow-sm hover:shadow-md",
-                post.isLarge ? "md:col-span-4" : "md:col-span-2"
+                post.featured ? "md:col-span-4" : "md:col-span-2"
             )}
         >
             <div className={cn(
                 "p-2 flex h-full",
-                post.isLarge ? "flex-col md:flex-row" : "flex-col"
+                post.featured ? "flex-col md:flex-row" : "flex-col"
             )}>
                 <div className={cn(
                     "overflow-hidden rounded-[24px]",
-                    post.isLarge ? "md:w-1/2 w-full h-64 md:h-full" : "w-full h-48"
+                    post.featured ? "md:w-1/2 w-full h-64 md:h-full" : "w-full h-48"
                 )}>
                     <img
                         src={post.image}
@@ -29,12 +31,12 @@ export default function BlogPostCard({ post }: { post: Post }) {
 
                 <div className={cn(
                     "p-4 flex flex-col justify-between",
-                    post.isLarge ? "md:w-1/2" : "w-full"
+                    post.featured ? "md:w-1/2" : "w-full"
                 )}>
                     <div>
                         <div className="flex items-center justify-between mb-3">
                             <div className="flex flex-wrap gap-2">
-                                {post.stack.map((tag) => (
+                                {post.stack && post.stack.map((tag) => (
                                     <span
                                         key={tag}
                                         className="text-[10px] font-mono text-black/40 dark:text-white/30 border border-current px-2 py-0.5 rounded"
@@ -44,7 +46,7 @@ export default function BlogPostCard({ post }: { post: Post }) {
                                 ))}
                             </div>
                             <span className="text-[10px] font-mono text-black/30 dark:text-white/20 italic">
-                                {post.readingTime || "5 min"} read
+                                {post.readingTime || 5} min read
                             </span>
                         </div>
 
@@ -58,16 +60,6 @@ export default function BlogPostCard({ post }: { post: Post }) {
                     </div>
                 </div>
             </div>
-        </a>
+        </Link>
     )
-}
-
-interface Post {
-    title: string;
-    description: string;
-    href: string;
-    stack: string[];
-    image: string;
-    isLarge: boolean;
-    readingTime: string;
 }

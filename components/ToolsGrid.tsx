@@ -1,65 +1,55 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import {
-  BookOpen,
-  Boxes,
-  Database,
-  Gamepad2,
-  Layers3
-} from 'lucide-react';
-import { useState } from 'react';
+import { motion } from "framer-motion";
+import { BookOpen, Boxes, Database, Gamepad2, Layers3 } from "lucide-react";
+// import { useState } from "react";
 
 const tools = [
   {
-    title: 'Backend & Core',
+    title: "Backend & Core",
     description:
-      'Systems, APIs and application architecture focused on clarity and scalability.',
-    items: ['Node.js', 'Bun', 'TypeScript', 'Java'],
+      "Systems, APIs and application architecture focused on clarity and scalability.",
+    items: ["Node.js", "Bun", "TypeScript", "Java"],
     icon: Boxes,
-    className: 'md:col-span-3 md:row-span-2 min-h-[340px]',
-    accent: 'from-blue-500/20 via-cyan-500/5 to-transparent'
+    className: "md:col-span-3 md:row-span-2 min-h-[340px]",
+    accent: "from-blue-500/20 via-cyan-500/5 to-transparent",
   },
   {
-    title: 'Frontend',
+    title: "Frontend",
     description:
-      'Interfaces built with simplicity, rhythm and responsiveness in mind.',
-    items: ['React', 'Next.js', 'SvelteKit', 'Tailwind CSS'],
+      "Interfaces built with simplicity, rhythm and responsiveness in mind.",
+    items: ["React", "Next.js", "SvelteKit", "Tailwind CSS"],
     icon: Layers3,
-    className: 'md:col-span-3 min-h-[160px]',
-    accent: 'from-white/10 via-white/5 to-transparent'
+    className: "md:col-span-3 min-h-[160px]",
+    accent: "from-white/10 via-white/5 to-transparent",
   },
   {
-    title: 'Database & Cloud',
-    description:
-      'Data modeling, persistence and deployment workflows.',
-    items: ['MySQL', 'Drizzle ORM', 'Oracle Cloud'],
+    title: "Database & Cloud",
+    description: "Data modeling, persistence and deployment workflows.",
+    items: ["MySQL", "Drizzle ORM", "Oracle Cloud"],
     icon: Database,
-    className: 'md:col-span-3 min-h-[180px]',
-    accent: 'from-emerald-500/15 via-transparent to-transparent'
+    className: "md:col-span-3 min-h-[180px]",
+    accent: "from-emerald-500/15 via-transparent to-transparent",
   },
   {
-    title: 'Game Development',
-    description:
-      'Interactive systems and gameplay experimentation.',
-    items: ['Unity', 'C#'],
+    title: "Game Development",
+    description: "Interactive systems and gameplay experimentation.",
+    items: ["Unity", "C#"],
     icon: Gamepad2,
-    className: 'md:col-span-2 min-h-[180px]',
-    accent: 'from-violet-500/15 via-transparent to-transparent'
+    className: "md:col-span-2 min-h-[180px]",
+    accent: "from-violet-500/15 via-transparent to-transparent",
   },
   {
-    title: 'Learning Philosophy',
+    title: "Learning Philosophy",
     description:
-      'Strong foundations over rapid consumption. Understanding before speed.',
-    items: ['Ad Fontes', 'Sapere Aude'],
+      "Strong foundations over rapid consumption. Understanding before speed.",
+    items: ["Ad Fontes", "Sapere Aude"],
     icon: BookOpen,
-    className: 'md:col-span-4 min-h-[180px]',
-    accent: 'from-amber-500/10 via-transparent to-transparent'
-  }
+    className: "md:col-span-4 min-h-[180px]",
+    accent: "from-amber-500/10 via-transparent to-transparent",
+  },
 ];
 
 export const ToolsGrid = () => {
-  const [finishedTools, setFinishedTools] = useState<Record<string, boolean>>({});
+  // const [finishedTools, setFinishedTools] = useState<Record<string, boolean>>({});
 
   return (
     <section className="mt-20 space-y-8">
@@ -83,7 +73,11 @@ export const ToolsGrid = () => {
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.06, ease: 'easeInOut' }}
+              transition={{
+                duration: 0.4,
+                delay: index * 0.06,
+                ease: "easeInOut",
+              }}
               style={{ willChange: "transform, opacity" }}
               className={`
                 group

@@ -1,67 +1,49 @@
 import BlogPostCard from "@/components/BlogCardPost";
-import { db } from '@/lib/db/database';
+import { db } from "@/lib/db/database";
+import { Folder } from "lucide-react";
+
+export const dynamic = "force-dynamic";
 
 export default async function Blog() {
   const entries = await db.query.posts.findMany({
     where: ({ published }, { eq }) => eq(published, true),
-    orderBy: (p, { desc }) => [desc(p.createdAt)],
+    orderBy: (p, { desc }) => [desc(p.publishedAt)],
   });
 
   const processedEntries = entries.map((entry, index) => ({
     ...entry,
     href: `/blog/${entry.slug}`,
-    image: entry.coverImage || `https://picsum.photos/400/300?${index}`,
+    image: entry.coverImage || `https://picsum.photos/800/450?random=${index}`,
   }));
 
-  // const blogPosts = [
-  //   {
-  //     title: "My Journey into Software Development",
-  //     description: "A personal account of how I got started in software development and the lessons I've learned along the way.",
-  //     href: "#",
-  //     stack: ["Personal", "Career"],
-  //     image: "https://picsum.photos/800/400",
-  //     isLarge: false,
-  //     readingTime: "8 min"
-  //   },
-  //   {
-  //     title: "Understanding Backend Architecture",
-  //     description: "An in-depth look at backend architecture, including microservices, monoliths, and serverless approaches.",
-  //     href: "#",
-  //     stack: ["Technical", "Backend"],
-  //     image: "https://picsum.photos/400/300",
-  //     isLarge: false,
-  //     readingTime: "10 min"
-  //   },
-  //   {
-  //     title: "Top 10 Programming Languages in 2026",
-  //     description: "A rundown of the most popular programming languages in 2026 and why they are trending.",
-  //     href: "#",
-  //     stack: ["Technical", "Trends"],
-  //     image: "https://picsum.photos/400/300?2",
-  //     isLarge: false,
-  //     readingTime: "6 min"
-  //   },
-  //   {
-  //     title: "How to Build a REST API with Node.js",
-  //     description: "A step-by-step guide to building a RESTful API using Node.js and Express.",
-  //     href: "#",
-  //     stack: ["Technical", "Backend"],
-  //     image: "https://picsum.photos/400/300?3",
-  //     isLarge: true,
-  //     readingTime: "12 min"
-  //   }
-  // ];
-
   return (
-    <section className="max-w-7xl mx-auto p-6">
-      <div className="grid grid-cols-1 md:grid-cols-6 gap-6 grid-flow-row-dense">
+    <section className="max-w-7xl mx-auto px-6 py-10 space-y-8">
+      <header className="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-4">
+        <div className="flex items-center gap-2 font-mono text-xs text-neutral-400 dark:text-neutral-500">
+          <Folder size={14} />
+          <span>DIR://ROOT/PUBLIC_INDEX_BLOG</span>
+        </div>
+        <div className="font-mono text-[10px] text-neutral-400 dark:text-neutral-500 uppercase tracking-wider font-bold">
+          Active_Nodes: [ {processedEntries.length} ]
+        </div>
+      </header>
+
+      <div className="grid grid-cols-1 md:grid-cols-6 gap-5 grid-flow-row-dense">
         {processedEntries.map((post) => (
           <BlogPostCard post={post} key={post.id} />
         ))}
+
         {processedEntries.length === 0 && (
-          <p className="text-center text-gray-500 col-span-full">
-            No blog posts found. Please check back later.
-          </p>
+          <div className="col-span-full border border-dashed border-black/10 dark:border-white/10 rounded-2xl p-12 bg-black/0.5 dark:bg-white/0.5 flex flex-col items-center justify-center text-center max-w-xl mx-auto w-full my-12">
+            <p className="font-mono text-xs text-red-500 font-bold uppercase tracking-wider mb-2">
+              ERR_NODES_NOT_FOUND
+            </p>
+            <p className="text-xs text-neutral-400 dark:text-neutral-500 font-mono leading-relaxed">
+              No articles have bypassed the staging filters yet. The local
+              database cluster returned an empty matrix block. Please check the
+              administrative telemetry dashboard at a later cycle.
+            </p>
+          </div>
         )}
       </div>
     </section>

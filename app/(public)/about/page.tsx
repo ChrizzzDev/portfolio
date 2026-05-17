@@ -1,32 +1,31 @@
-'use client';
+"use client";
 
 import { ToolsGrid } from "@/components/ToolsGrid";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+
+const phrases: { latin: string; meaning: string }[] = [
+  { latin: "Mans et Manus", meaning: "Man and Hand" },
+  { latin: "Vita brevis, ars longa", meaning: "Life is short, art is long" },
+  { latin: "Per aspera ad astra", meaning: "Through hardships to the stars" },
+  { latin: "Carpe diem", meaning: "Seize the day" },
+  { latin: "In vino veritas", meaning: "In wine, there is truth" },
+  { latin: "Amor fati", meaning: "Love of fate" },
+  { latin: "Sapere aude", meaning: "Dare to know" },
+  { latin: "Ad astra per aspera", meaning: "To the stars through hardships" },
+  { latin: "Tempus fugit", meaning: "Time flies" },
+  { latin: "Alea iacta est", meaning: "The die is cast" },
+  { latin: "Ad fontes", meaning: "To the sources" },
+];
 
 export default function About() {
-  const phrases: { latin: string, meaning: string }[] = [
-    { latin: "Mans et Manus", meaning: "Man and Hand" },
-    { latin: "Vita brevis, ars longa", meaning: "Life is short, art is long" },
-    { latin: "Per aspera ad astra", meaning: "Through hardships to the stars" },
-    { latin: "Carpe diem", meaning: "Seize the day" },
-    { latin: "In vino veritas", meaning: "In wine, there is truth" },
-    { latin: "Amor fati", meaning: "Love of fate" },
-    { latin: "Sapere aude", meaning: "Dare to know" },
-    { latin: "Ad astra per aspera", meaning: "To the stars through hardships" },
-    { latin: "Tempus fugit", meaning: "Time flies" },
-    { latin: "Alea iacta est", meaning: "The die is cast" },
-    { latin: "Ad fontes", meaning: "To the sources" },
-  ];
+  const [phrase, setPhrase] = useState({
+    latin: phrases[0].latin,
+    meaning: phrases[0].meaning,
+  });
 
-  const [phrase, setPhrase] = useState({ latin: "...", meaning: "..." });
-
-  useEffect(() => {
-    setPhrase(phrases[Math.floor(Math.random() * phrases.length)]);
-  }, []);
-
-  const handleClick = () => {
-    const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
-    setPhrase(randomPhrase);
+  const pickRandom = () => {
+    const randomIndex = Math.floor(Math.random() * phrases.length);
+    setPhrase(phrases[randomIndex]);
   };
 
   return (
@@ -38,22 +37,31 @@ export default function About() {
           </h2>
           <h3 className="text-4xl md:text-5xl font-bold text-black dark:text-white leading-tight">
             Building Systems, <br />
-            <span className="text-black/60 dark:text-zinc-400/80">Learning Languages.</span>
+            <span className="text-black/60 dark:text-zinc-400/80">
+              Learning Languages.
+            </span>
           </h3>
         </div>
 
         <div className="glass-card">
           <div className="text-black/70 dark:text-white/70 leading-relaxed space-y-6">
             <p>
-              I'm Hector, a student of <b>Computer Systems Engineering</b>. My main focus is software development and backend architecture. Living independently has pushed me to develop discipline and autonomy,
-              both in my personal life and in the way I approach learning.
+              I&apos;m Hector, a student of <b>Computer Systems Engineering</b>.
+              My main focus is software development and backend architecture.
+              Living independently has pushed me to develop discipline and
+              autonomy, both in my personal life and in the way I approach
+              learning.
             </p>
             <p>
-              My journey in programming is not just about writing code; it's a search for structures. This same curiosity is what drives me to study <b>Latin</b>, seeking the roots of Western logic.
+              My journey in programming is not just about writing code;
+              it&apos;s a search for structures. This same curiosity is what
+              drives me to study <b>Latin</b>, seeking the roots of Western
+              logic.
             </p>
             <p>
-              My long-term goal is to design systems that are not only functional,
-              but understandable, maintainable, and built with intention.
+              My long-term goal is to design systems that are not only
+              functional, but understandable, maintainable, and built with
+              intention.
             </p>
           </div>
         </div>
@@ -105,10 +113,13 @@ export default function About() {
         <div className="p-6 rounded-[32px] border border-white/10 from-blue-500/10 to-purple-400/20 bg-linear-to-br backdrop-blur-md shadow-xl">
           <p className="italic text-center">
             <button
-              onClick={handleClick}
-              className="text-white text-lg font-bold py-2 px-4 rounded inline-flex flex-col items-center gap-1">
-              "{phrase.latin}"
-              <span className="text-sm text-black/30 dark:text-white/30">{phrase.meaning}</span>
+              onClick={pickRandom}
+              className="text-white text-lg font-bold py-2 px-4 rounded inline-flex flex-col items-center gap-1"
+            >
+              &quot;{phrase.latin}&quot;
+              <span className="text-sm text-black/30 dark:text-white/30">
+                {phrase.meaning}
+              </span>
             </button>
           </p>
         </div>
@@ -118,5 +129,5 @@ export default function About() {
         <ToolsGrid />
       </div>
     </section>
-  )
+  );
 }

@@ -9,10 +9,13 @@ export default function AuroraBackground() {
   const isDark = theme === "dark";
 
   return (
-    <div className={cn(
-      "fixed inset-0 -z-10 overflow-hidden pointer-events-none",
-      isDark ? "*:opacity-20" : "*:opacity-40"
-    )} style={{ willChange: "transform, opacity" }}>
+    <div
+      className={cn(
+        "fixed inset-0 -z-10 overflow-hidden pointer-events-none",
+        isDark ? "*:opacity-20" : "*:opacity-40",
+      )}
+      style={{ willChange: "transform, opacity" }}
+    >
       <motion.div
         className="absolute w-150 h-150 rounded-full bg-blue-500/20 blur-[120px]"
         initial={{ x: "-10%", y: "-10%" }}
@@ -21,7 +24,12 @@ export default function AuroraBackground() {
           y: ["-10%", "5%", "-10%"],
           scale: [1, 1.1, 1],
         }}
-        transition={{ duration: 20, repeat: Infinity, ease: "linear", delay: Math.random() * 10 }}
+        transition={{
+          duration: 20,
+          repeat: Infinity,
+          ease: "linear",
+          delay: Math.random() * 10,
+        }}
         style={{ top: "10%", left: "5%" }}
       />
 
@@ -33,7 +41,12 @@ export default function AuroraBackground() {
           y: ["20%", "40%", "20%"],
           scale: [1, 1.2, 1],
         }}
-        transition={{ duration: 25, repeat: Infinity, ease: "linear", delay: Math.random() * 10 }}
+        transition={{
+          duration: 25,
+          repeat: Infinity,
+          ease: "linear",
+          delay: Math.random() * 10,
+        }}
         style={{ bottom: "10%", right: "15%" }}
       />
 
@@ -43,7 +56,12 @@ export default function AuroraBackground() {
           opacity: [0.4, 0.7, 0.4],
           x: ["0%", "15%", "0%"],
         }}
-        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut", delay: Math.random() * 10 }}
+        transition={{
+          duration: 15,
+          repeat: Infinity,
+          ease: "easeInOut",
+          delay: Math.random() * 10,
+        }}
         style={{ bottom: "20%", left: "25%" }}
       />
 
@@ -52,7 +70,12 @@ export default function AuroraBackground() {
         animate={{
           rotate: [0, 360],
         }}
-        transition={{ duration: 50, repeat: Infinity, ease: "linear", delay: Math.random() * 10 }}
+        transition={{
+          duration: 50,
+          repeat: Infinity,
+          ease: "linear",
+          delay: Math.random() * 10,
+        }}
         style={{ top: "-10%", left: "30%" }}
       />
 
@@ -62,9 +85,14 @@ export default function AuroraBackground() {
           x: ["5%", "-10%", "5%"],
           y: ["5%", "-10%", "5%"],
         }}
-        transition={{ duration: 10, repeat: Infinity, ease: "linear", delay: Math.random() * 10 }}
+        transition={{
+          duration: 10,
+          repeat: Infinity,
+          ease: "linear",
+          delay: Math.random() * 10,
+        }}
         style={{ top: "-10%", right: "5%" }}
       />
     </div>
   );
-};
+}

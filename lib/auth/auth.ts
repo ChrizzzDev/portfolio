@@ -1,32 +1,29 @@
-import { betterAuth } from 'better-auth';
-import { drizzleAdapter } from '@better-auth/drizzle-adapter';
-import { db } from '@/lib/db/database';
-import { passkey } from '@better-auth/passkey';
+import { betterAuth } from "better-auth";
+import { drizzleAdapter } from "@better-auth/drizzle-adapter";
+import { db } from "@/lib/db/database";
+import { passkey } from "@better-auth/passkey";
 
 export const auth = betterAuth({
-    database: drizzleAdapter(db, {
-        provider: "sqlite"
+  secret: process.env.BETTER_AUTH_SECRET,
+  database: drizzleAdapter(db, {
+    provider: "sqlite",
+  }),
+  emailAndPassword: {
+    enabled: true,
+  },
+  plugins: [
+    passkey({
+      rpID: process.env.NEXT_PUBLIC_AUTH_RPID || "localhost",
+
+      rpName: "Core Admin",
+
+      origin: process.env.NEXT_PUBLIC_AUTH_ORIGIN || "http://localhost:3000",
+
+      authenticatorSelection: {
+        authenticatorAttachment: "cross-platform",
+        residentKey: "preferred",
+        userVerification: "preferred",
+      },
     }),
-    emailAndPassword: {
-        enabled: true
-    },
-    plugins: [
-        passkey({
-            rpID: process.env.NODE_ENV === "development"
-            ? "localhost"
-            : "ttomer.vercel.app",
-
-            rpName: "ttomer CMS",
-
-            origin: process.env.NODE_ENV === "development"
-            ? "http://localhost:3000"
-            : "https://ttomer.vercel.app",
-
-            authenticatorSelection: {
-                authenticatorAttachment: "platform",
-                residentKey: "preferred",
-                userVerification: "required"
-            }
-        })
-    ]
+  ],
 });

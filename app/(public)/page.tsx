@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import Hero from "@/components/Hero";
 import { motion } from "framer-motion";
@@ -21,16 +21,10 @@ export default function Home() {
         transition={{ duration: 0.8, delay: 0.3 }}
         className="grid grid-cols-2 items-center gap-6 max-w-2xl mx-auto"
       >
-        <Link
-          href="/works"
-          className="cta-button"
-        >
+        <Link href="/works" className="cta-button">
           View my work
         </Link>
-        <Link
-          href="/contact"
-          className="cta-button"
-        >
+        <Link href="/contact" className="cta-button">
           Contact me
         </Link>
       </motion.div>

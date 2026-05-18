@@ -2,6 +2,7 @@ import { getActiveSessions, getUserPasskeys } from "@/actions/security";
 import { ShieldCheck, Fingerprint, Laptop, KeyRound } from "lucide-react";
 import SecurityRowAction from "@/components/admin/SecurityRowAction";
 import AddPasskeyButton from "@/components/admin/AddPasskeyButton";
+import CloseAllSessionsButton from "@/components/admin/CloseAllSessionsButton";
 
 export default async function SecurityPage() {
   const [sessions, passkeys] = await Promise.all([
@@ -63,11 +64,17 @@ export default async function SecurityPage() {
 
         {/* PANEL: CONCURRENT SESSIONS */}
         <section id="sessions" className="space-y-4">
-          <div className="flex items-center gap-2 px-2 h-8">
-            <Laptop size={16} className="text-emerald-500" />
-            <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-neutral-400">
-              Active Leases
-            </h2>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 px-2 h-8">
+              <Laptop size={16} className="text-emerald-500" />
+              <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-neutral-400">
+                Active Leases
+              </h2>
+            </div>
+
+            <div>
+              <CloseAllSessionsButton sessions={sessions} />
+            </div>
           </div>
 
           <div className="space-y-3">

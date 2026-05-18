@@ -44,8 +44,6 @@ export async function createPost(formData: FormData) {
       tags: parseCommaSeparated(formData.get("tags")),
     });
 
-    const intent = formData.get("intent") as "draft" | "publish";
-
     if (!parsed.success) {
       return {
         error:
@@ -53,6 +51,8 @@ export async function createPost(formData: FormData) {
           parsed.error.issues.map((e) => `${e.path}: ${e.message}`).join(", "),
       };
     }
+
+    const intent = formData.get("intent") as "draft" | "publish";
 
     const {
       title,
@@ -110,8 +110,6 @@ export async function updatePost(postId: number, formData: FormData) {
         : undefined,
     });
 
-    const intent = formData.get("intent") as "draft" | "publish";
-
     if (!parsedData.success) {
       return {
         error: parsedData.error.issues.map((e) => e.message).join(", "),
@@ -143,9 +141,16 @@ export async function updatePost(postId: number, formData: FormData) {
       );
     }
 
-    updateData.published = intent === "publish";
-    updateData.publishedAt =
-      intent === "publish" ? (existing.publishedAt ?? new Date()) : null;
+    const intent = formData.get("intent") as "draft" | "publish";
+    const willBePublished = intent ? intent === "publish" : existing.published;
+
+    updateData.published = willBePublished;
+
+    if (willBePublished) {
+      updateData.publishedAt = existing.publishedAt ?? new Date();
+    } else {
+      updateData.publishedAt = null;
+    }
 
     if (Object.keys(updateData).length === 0) {
       return { error: "No valid fields to update" };
@@ -154,6 +159,8 @@ export async function updatePost(postId: number, formData: FormData) {
     await db.update(posts).set(updateData).where(eq(posts.id, postId));
 
     revalidatePath("/admin/posts");
+    revalidatePath("/blog");
+
     return { success: true };
   } catch (err) {
     console.error(err);
@@ -185,7 +192,7 @@ export async function toggleVisibility(postId: number, currentStatus: boolean) {
 
     revalidatePath("/admin/posts");
     return { success: true };
-  } catch (err) {
+  } catch {
     return { success: false };
   }
 }

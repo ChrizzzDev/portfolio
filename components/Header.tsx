@@ -60,7 +60,7 @@ export default function Header() {
                 <Link
                   href={item.href}
                   className={`relative flex items-center justify-center h-10 rounded-xl text-sm font-medium transition-all
-                  ${item.hideLabel ? "w-10" : "px-4 gap-2"}
+                  ${item.hideLabel ? "w-10" : "px-2.5 md:px-4 gap-2"}
                   ${isActive ? "text-black dark:text-white" : "text-black/70 dark:text-white/60 hover:text-black dark:hover:text-white"}`}
                   aria-label={item.label}
                 >
@@ -78,7 +78,7 @@ export default function Header() {
 
                   <Icon size={19} className="relative z-10" />
                   {!item.hideLabel && (
-                    <span className="relative z-10">{item.label}</span>
+                    <span className="relative z-10 hidden md:inline">{item.label}</span>
                   )}
                 </Link>
               </div>

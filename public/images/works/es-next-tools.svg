@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect x="50" y="50" width="700" height="350" rx="12" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
+  <text x="400" y="225" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="600" fill="white" text-anchor="middle" dominant-baseline="central">es-next-tools</text>
+</svg>

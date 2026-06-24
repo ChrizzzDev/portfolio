@@ -1,14 +1,19 @@
 import BlogPostCard from "@/components/BlogCardPost";
 import { db } from "@/lib/db/database";
 import { Folder } from "lucide-react";
+import { cache } from "react";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
-export default async function Blog() {
-  const entries = await db.query.posts.findMany({
+const getPosts = cache(async () => {
+  return db.query.posts.findMany({
     where: ({ published }, { eq }) => eq(published, true),
     orderBy: (p, { desc }) => [desc(p.publishedAt)],
   });
+});
+
+export default async function Blog() {
+  const entries = await getPosts();
 
   const processedEntries = entries.map((entry, index) => ({
     ...entry,
@@ -18,12 +23,12 @@ export default async function Blog() {
 
   return (
     <section className="max-w-7xl mx-auto px-6 py-10 space-y-8">
-      <header className="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-4">
+      <header className="block md:flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-4">
         <div className="flex items-center gap-2 font-mono text-xs text-neutral-400 dark:text-neutral-500">
           <Folder size={14} />
           <span>DIR://ROOT/PUBLIC_INDEX_BLOG</span>
         </div>
-        <div className="font-mono text-[10px] text-neutral-400 dark:text-neutral-500 uppercase tracking-wider font-bold">
+        <div className="mt-2 md:mt-0 font-mono text-[10px] text-neutral-400 dark:text-neutral-500 uppercase tracking-wider font-bold">
           Active_Nodes: [ {processedEntries.length} ]
         </div>
       </header>

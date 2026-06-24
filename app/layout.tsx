@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     url: "https://ttomer.vercel.app",
     siteName: "ttomer portfolio",
     images: {
-      url: "/og-global-image.png",
+      url: "/og-global-image.svg",
       width: 1200,
       height: 630,
       alt: "ttomer | Software Developer Portfolio",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ttomer | Software Developer Portfolio",
     description: "Explore my work, read my blog, and get in touch!",
-    images: ["/og-global-image.png"],
+    images: ["/og-global-image.svg"],
   },
 };
 

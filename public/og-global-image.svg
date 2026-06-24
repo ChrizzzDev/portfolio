@@ -1,0 +1,68 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#0a0a0b"/>
+  <!-- Dot grid -->
+  <defs>
+    <pattern id="dots" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="0.8" fill="#292929"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+
+  <!-- Glow orbs -->
+  <ellipse cx="300" cy="200" rx="300" ry="200" fill="#8B5CF6" opacity="0.06" filter="blur(60px)"/>
+  <ellipse cx="900" cy="400" rx="250" ry="180" fill="#3B82F6" opacity="0.05" filter="blur(60px)"/>
+
+  <!-- Terminal window frame -->
+  <rect x="80" y="100" width="1040" height="430" rx="16" fill="#141416" stroke="#222" stroke-width="1"/>
+
+  <!-- Title bar -->
+  <rect x="80" y="100" width="1040" height="44" rx="16" fill="#1a1a1e"/>
+  <rect x="80" y="128" width="1040" height="16" fill="#1a1a1e"/>
+  <!-- Traffic lights -->
+  <circle cx="106" cy="122" r="6" fill="#EF4444" opacity="0.8"/>
+  <circle cx="130" cy="122" r="6" fill="#F59E0B" opacity="0.8"/>
+  <circle cx="154" cy="122" r="6" fill="#10B981" opacity="0.8"/>
+  <!-- Title bar text -->
+  <text x="600" y="127" font-family="monospace" font-size="13" fill="#525252" text-anchor="middle">ttomer — zsh</text>
+
+  <!-- Terminal content -->
+  <!-- Prompt line 1 -->
+  <text x="120" y="190" font-family="monospace" font-size="18" fill="#525252">┌──(</text>
+  <text x="205" y="190" font-family="monospace" font-size="18" fill="#06B6D4">ttomer</text>
+  <text x="310" y="190" font-family="monospace" font-size="18" fill="#525252">@</text>
+  <text x="330" y="190" font-family="monospace" font-size="18" fill="#10B981">portfolio</text>
+  <text x="450" y="190" font-family="monospace" font-size="18" fill="#525252">)</text>
+  <text x="475" y="190" font-family="monospace" font-size="18" fill="#525252">─</text>
+  <text x="495" y="190" font-family="monospace" font-size="18" fill="#525252">[</text>
+  <text x="515" y="190" font-family="monospace" font-size="18" fill="#F59E0B">~</text>
+  <text x="535" y="190" font-family="monospace" font-size="18" fill="#525252">]</text>
+
+  <!-- Prompt line 2 -->
+  <text x="120" y="228" font-family="monospace" font-size="18" fill="#525252">└──(</text>
+  <text x="205" y="228" font-family="monospace" font-size="18" fill="#06B6D4">main</text>
+  <text x="275" y="228" font-family="monospace" font-size="18" fill="#525252">)</text>
+  <text x="300" y="228" font-family="monospace" font-size="18" fill="#10B981">❯</text>
+
+  <!-- Cursor blink -->
+  <text x="330" y="228" font-family="monospace" font-size="18" fill="#525252">./deploy --prod</text>
+
+  <!-- Output -->
+  <text x="120" y="270" font-family="monospace" font-size="16" fill="#525252">▸ Building systems, learning languages.</text>
+
+  <!-- Large site name -->
+  <text x="120" y="360" font-family="monospace" font-size="72" font-weight="bold" fill="white" letter-spacing="-1">ttomer</text>
+  <text x="120" y="390" font-family="monospace" font-size="18" fill="#a3a3a3">Software Developer &amp; Systems Engineer</text>
+
+  <!-- Status dots -->
+  <circle cx="120" cy="470" r="4" fill="#10B981"/>
+  <text x="134" y="475" font-family="monospace" font-size="13" fill="#10B981">STATUS: ACTIVE</text>
+
+  <text x="300" y="475" font-family="monospace" font-size="13" fill="#525252">|</text>
+
+  <circle cx="330" cy="470" r="4" fill="#F59E0B"/>
+  <text x="344" y="475" font-family="monospace" font-size="13" fill="#F59E0B">NODES: 4</text>
+
+  <text x="480" y="475" font-family="monospace" font-size="13" fill="#525252">|</text>
+
+  <text x="510" y="475" font-family="monospace" font-size="13" fill="#a3a3a3">LANG: TS, Go, Rust</text>
+</svg>

@@ -1,7 +1,14 @@
 import BlogPostCard from "@/components/BlogCardPost";
 import { db } from "@/lib/db/database";
-import { Folder } from "lucide-react";
 import { cache } from "react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Writing",
+  description:
+    "Notes from Hector Morett on backend architecture, product engineering, and building dependable software.",
+  alternates: { canonical: "/blog" },
+};
 
 export const revalidate = 60;
 
@@ -22,35 +29,36 @@ export default async function Blog() {
   }));
 
   return (
-    <section className="max-w-7xl mx-auto px-6 py-10 space-y-8">
-      <header className="block md:flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-4">
-        <div className="flex items-center gap-2 font-mono text-xs text-neutral-400 dark:text-neutral-500">
-          <Folder size={14} />
-          <span>DIR://ROOT/PUBLIC_INDEX_BLOG</span>
-        </div>
-        <div className="mt-2 md:mt-0 font-mono text-[10px] text-neutral-400 dark:text-neutral-500 uppercase tracking-wider font-bold">
-          Active_Nodes: [ {processedEntries.length} ]
-        </div>
+    <main className="mx-auto max-w-350 px-5 pb-32 pt-16 md:px-8 md:pt-20">
+      <header className="max-w-4xl border-b border-black/10 pb-12 dark:border-white/10 md:pb-16">
+        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-500 dark:text-neutral-400">
+          Writing / {processedEntries.length} posts
+        </p>
+        <h1 className="mt-7 max-w-4xl text-5xl font-semibold leading-[0.95] tracking-[-0.07em] text-neutral-950 sm:text-6xl md:text-8xl dark:text-white">
+          Notes on building software.
+        </h1>
+        <p className="mt-8 max-w-2xl text-base leading-7 text-neutral-600 dark:text-neutral-400 md:text-lg">
+          Thoughts on backend architecture, product engineering, and the choices
+          that make digital systems easier to understand.
+        </p>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-6 gap-5 grid-flow-row-dense">
+      <div className="grid grid-cols-1 gap-5 pt-12 md:grid-cols-2 md:pt-16">
         {processedEntries.map((post) => (
           <BlogPostCard post={post} key={post.id} />
         ))}
 
         {processedEntries.length === 0 && (
-          <div className="col-span-full border border-dashed border-black/10 dark:border-white/10 rounded-2xl p-12 bg-black/0.5 dark:bg-white/0.5 flex flex-col items-center justify-center text-center max-w-xl mx-auto w-full my-12">
-            <p className="font-mono text-xs text-red-500 font-bold uppercase tracking-wider mb-2">
-              ERR_NODES_NOT_FOUND
+          <div className="col-span-full max-w-xl border-t border-dashed border-black/15 py-12 dark:border-white/15">
+            <p className="text-2xl font-semibold tracking-tight text-neutral-950 dark:text-white">
+              Nothing published yet.
             </p>
-            <p className="text-xs text-neutral-400 dark:text-neutral-500 font-mono leading-relaxed">
-              No articles have bypassed the staging filters yet. The local
-              database cluster returned an empty matrix block. Please check the
-              administrative telemetry dashboard at a later cycle.
+            <p className="mt-3 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+              New writing will appear here as it is ready.
             </p>
           </div>
         )}
       </div>
-    </section>
+    </main>
   );
 }

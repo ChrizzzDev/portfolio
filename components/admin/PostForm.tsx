@@ -89,15 +89,17 @@ export default function PostForm({
         "embedded",
         file.name,
         file.type,
+        file.size,
       );
       if (!tokenResponse.success || !tokenResponse.signedUrl)
         throw new Error("Handshake failed");
 
-      await fetch(tokenResponse.signedUrl, {
+      const upload = await fetch(tokenResponse.signedUrl, {
         method: "PUT",
         headers: { "Content-Type": file.type },
         body: file,
       });
+      if (!upload.ok) throw new Error("Embedded image upload failed");
 
       setContent((prev) =>
         prev.replace(
@@ -120,15 +122,17 @@ export default function PostForm({
         "covers",
         file.name,
         file.type,
+        file.size,
       );
       if (!tokenResponse.success || !tokenResponse.signedUrl)
         throw new Error("Handshake drop");
 
-      await fetch(tokenResponse.signedUrl, {
+      const upload = await fetch(tokenResponse.signedUrl, {
         method: "PUT",
         headers: { "Content-Type": file.type },
         body: file,
       });
+      if (!upload.ok) throw new Error("Cover image upload failed");
       setCoverImage(tokenResponse.publicUrl!);
     } catch (error) {
       alert("Network transmission error in R2 pool.");

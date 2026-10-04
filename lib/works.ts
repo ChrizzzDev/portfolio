@@ -1,19 +1,25 @@
-const randomNumber = (min: number, max: number) => {
-    return (Math.random() * (max - min + 1) + min) | 0;
-}
-
 export const works: Work[] = [
     {
         name: "Portfolio",
         description: "My personal portfolio.",
-        image: "https://pub-22557fdb2f574424a411d74da2227dd4.r2.dev/embedded/25df7997-8fb9-4c7a-b7b5-fd58e2fa8ad1-portfolio.webp",
+        image: "https://pub-22557fdb2f574424a411d74da2227dd4.r2.dev/embedded/da3bc950-d157-4ce1-b9c4-faeb5d50ac10-localhost_1.png",
         stack: ["Next.js", "TypeScript", "Tailwind CSS"],
         link: {
             href: "/",
             to: "website"
         },
         roles: ["Developer", "Designer"],
-        accent: `col-span-3 from-purple-500/15 via-transparent to-transparent bg-linear-to-br`
+    },
+    {
+        name: "Scrobblr",
+        description: "A music scrobbling app built with SvelteKit and Tailwind CSS.",
+        image: "https://pub-22557fdb2f574424a411d74da2227dd4.r2.dev/embedded/8c5d8f88-a29c-4a3c-a4d4-f48dc436ca4a-scrobblr.png",
+        stack: ["SvelteKit", "TypeScript", "Tailwind CSS"],
+        roles: ["Designer"],
+        link: {
+            href: "https://scrobblr.vercel.app",
+            to: "website"
+        },
     },
     {
         name: "Ultrawiki",
@@ -25,7 +31,6 @@ export const works: Work[] = [
             href: "https://ultrawiki-git-main-chrizzzdevs-projects.vercel.app",
             to: "website"
         },
-        accent: `col-span-2 from-orange-500/15 via-transparent to-transparent bg-linear-to-bl`
     },
     {
         name: "Huddle",
@@ -37,7 +42,6 @@ export const works: Work[] = [
             href: "https://huddle-six-brown.vercel.app",
             to: "demo"
         },
-        accent: `col-span-3 from-purple-500/15 via-transparent to-transparent bg-linear-to-br`
     },
     {
         name: "es-next-tools",
@@ -49,13 +53,11 @@ export const works: Work[] = [
             href: "https://github.com/ChrizzzDev/es-next-tools",
             to: "github"
         },
-        accent: `col-span-2 from-yellow-500/15 via-transparent to-transparent bg-linear-to-br`
     },
     {
         name: "Work In Progress",
         description: "Currently working on new projects.",
         stack: [],
-        accent: `col-span-3 from-green-500/15 via-transparent to-transparent bg-linear-to-bl`
     }
 ];
 
@@ -69,5 +71,4 @@ type Work = {
         href: string;
         to: 'github' | 'website' | 'demo';
     };
-    accent: string;
 }

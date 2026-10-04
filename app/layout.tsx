@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Geist } from "next/font/google";
 import "./globals.css";
-import AuroraBackground from "@/components/AuroraBackground";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { cn } from "@/lib/utils";
+import BackgroundLayer from "@/components/BackgroundLayer";
+
+const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -30,6 +33,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Hector Morett" }],
   creator: "Hector Morett",
+  alternates: {
+    canonical: "/",
+  },
   robots: {
     index: true,
     follow: true,
@@ -61,6 +67,20 @@ export const metadata: Metadata = {
   },
 };
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Hector Morett",
+  url: "https://ttomer.vercel.app",
+  jobTitle: "Software Engineer",
+  knowsAbout: [
+    "Backend architecture",
+    "Product engineering",
+    "TypeScript",
+    "Next.js",
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -69,15 +89,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jetbrainsMono.variable}`}
+      className={cn(jetbrainsMono.variable, "font-sans", geist.variable)}
       suppressHydrationWarning
     >
       <body className="antialiased">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {children}
-        </ThemeProvider>
+        <BackgroundLayer />
 
-        <AuroraBackground />
+        <div className="relative z-10">
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+            {children}
+          </ThemeProvider>
+        </div>
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+
         <SpeedInsights />
       </body>
     </html>

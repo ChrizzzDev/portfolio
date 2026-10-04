@@ -2,117 +2,162 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
-import Tooltip from "./ToolTip";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  Home,
-  UserCircle,
-  Layout,
-  BookMarked,
-  Mail,
+  ArrowUpRight,
+  Menu,
   Moon,
   Sun,
+  X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const items = [
-  { label: "Home", href: "/", icon: Home, hideLabel: true },
-  { label: "About", href: "/about", icon: UserCircle },
-  { label: "Works", href: "/works", icon: Layout },
-  { label: "Blog", href: "/blog", icon: BookMarked },
-  { label: "Contact", href: "/contact", icon: Mail },
+  { label: "About", href: "/about" },
+  { label: "Works", href: "/works" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
 ];
+
+const emptySubscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 export default function Header() {
   const pathname = usePathname();
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
 
-  useEffect(() => setMounted(true), []); // necessary
+  const isDark = mounted && resolvedTheme === "dark";
 
   return (
-    <>
-      <header className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
-        <nav
-          className={cn(
-            "flex items-center gap-1 px-2 py-2 rounded-2xl",
-            "border border-black/10 dark:border-white/10",
-            "bg-white/20 dark:bg-neutral-500/20 backdrop-blur-xl",
-            "shadow-[0_8px_32px_0_rgba(0,0,0,0.3)]",
-            "transition-all duration-300",
-          )}
-        >
-          {items.map((item, i) => {
-            const Icon = item.icon;
-            const isActive =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-black/10 bg-white/65 backdrop-blur-xl dark:border-white/10 dark:bg-neutral-950/65">
+      <div className="mx-auto flex h-18 max-w-350 items-center justify-between gap-6 px-5 lg:px-8">
+        <Link href="/" className="group flex min-w-0 items-center gap-3" aria-label="ttomer home">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-black/15 font-mono text-[11px] font-bold tracking-[-0.08em] text-neutral-950 transition-colors group-hover:border-black/40 dark:border-white/20 dark:text-white dark:group-hover:border-white/50">
+            tm
+          </span>
+          <span className="hidden min-w-0 sm:block">
+            <span className="block truncate text-sm font-semibold tracking-tight text-neutral-950 dark:text-white">
+              Hector Morett
+            </span>
+            <span className="block truncate font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-500">
+              Software engineer
+            </span>
+          </span>
+        </Link>
+
+        <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
+          {items.map((item) => {
+            const isActive = pathname.startsWith(item.href);
 
             return (
-              <div key={item.href} className="flex items-center">
-                {i === 1 && (
-                  <div className="w-px h-4 bg-black/10 dark:bg-white/10 mx-1" />
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "group relative py-2 text-xs font-medium transition-colors",
+                  isActive
+                    ? "text-neutral-950 dark:text-white"
+                    : "text-neutral-500 hover:text-neutral-950 dark:text-neutral-500 dark:hover:text-white",
                 )}
-
-                <Link
-                  href={item.href}
-                  className={`relative flex items-center justify-center h-10 rounded-xl text-sm font-medium transition-all
-                  ${item.hideLabel ? "w-10" : "px-2.5 md:px-4 gap-2"}
-                  ${isActive ? "text-black dark:text-white" : "text-black/70 dark:text-white/60 hover:text-black dark:hover:text-white"}`}
-                  aria-label={item.label}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-pill"
-                      className="absolute inset-0 rounded-xl bg-white/80 dark:bg-stone-300/10 shadow-sm border border-white/20"
-                      transition={{
-                        type: "spring",
-                        bounce: 0.2,
-                        duration: 0.3,
-                      }}
-                    />
+              >
+                {item.label}
+                <span
+                  className={cn(
+                    "absolute inset-x-0 -bottom-px h-px origin-left bg-current transition-transform duration-300",
+                    isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
                   )}
-
-                  <Icon size={19} className="relative z-10" />
-                  {!item.hideLabel && (
-                    <span className="relative z-10 hidden md:inline">{item.label}</span>
-                  )}
-                </Link>
-              </div>
+                />
+              </Link>
             );
           })}
-
-          <div className="w-px h-4 bg-black/10 dark:bg-white/10 mx-1" />
-
-          <Tooltip
-            content={
-              theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"
-            }
-          >
-            <button
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="h-10 w-10 rounded-xl flex items-center justify-center transition-all text-black/60 dark:text-white/60 hover:bg-white/40 dark:hover:bg-white/10"
-            >
-              {mounted && (
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={theme}
-                    initial={{ y: 5, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: -5, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    {theme === "dark" ? <Moon size={19} /> : <Sun size={19} />}
-                  </motion.div>
-                </AnimatePresence>
-              )}
-            </button>
-          </Tooltip>
         </nav>
-      </header>
-    </>
+
+        <div className="flex items-center gap-2">
+          <span className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-500 lg:flex">
+            <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+            Available for select projects
+          </span>
+
+          <button
+            type="button"
+            onClick={() => setTheme(isDark ? "light" : "dark")}
+            className="inline-flex size-9 items-center justify-center rounded-full border border-black/10 text-neutral-600 transition-colors hover:border-black/30 hover:text-neutral-950 dark:border-white/10 dark:text-neutral-400 dark:hover:border-white/30 dark:hover:text-white"
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {mounted && (
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={isDark ? "dark" : "light"}
+                  initial={reduceMotion ? false : { rotate: -30, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={reduceMotion ? undefined : { rotate: 30, opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                >
+                  {isDark ? <Moon size={15} strokeWidth={1.8} /> : <Sun size={15} strokeWidth={1.8} />}
+                </motion.span>
+              </AnimatePresence>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="inline-flex size-9 items-center justify-center rounded-full border border-black/10 text-neutral-700 transition-colors hover:border-black/30 hover:text-neutral-950 dark:border-white/10 dark:text-neutral-300 dark:hover:border-white/30 dark:hover:text-white md:hidden"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          >
+            {menuOpen ? <X size={17} strokeWidth={1.8} /> : <Menu size={17} strokeWidth={1.8} />}
+          </button>
+        </div>
+      </div>
+
+      <AnimatePresence initial={false}>
+        {menuOpen && (
+          <motion.nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            initial={reduceMotion ? false : { height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
+            className="overflow-hidden border-t border-black/10 px-5 dark:border-white/10 md:hidden"
+          >
+            <div className="mx-auto grid max-w-350 gap-1 py-3">
+              {items.map((item) => {
+                const isActive = pathname.startsWith(item.href);
+
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className={cn(
+                      "flex items-center justify-between rounded-lg px-3 py-3 text-sm transition-colors",
+                      isActive
+                        ? "bg-black/5 text-neutral-950 dark:bg-white/10 dark:text-white"
+                        : "text-neutral-600 hover:bg-black/5 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-white/5 dark:hover:text-white",
+                    )}
+                  >
+                    {item.label}
+                    <ArrowUpRight size={15} strokeWidth={1.8} />
+                  </Link>
+                );
+              })}
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }

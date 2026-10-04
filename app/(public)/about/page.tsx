@@ -1,187 +1,194 @@
-"use client";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import type { Metadata } from "next";
 
-import { ToolsGrid } from "@/components/ToolsGrid";
-import { useState } from "react";
-import { Terminal, BookOpen, Quote } from "lucide-react";
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Learn about Hector Morett, a Computer Systems Engineering student focused on backend architecture and product engineering.",
+  alternates: { canonical: "/about" },
+};
 
-const phrases: { latin: string; meaning: string }[] = [
-  { latin: "Mans et Manus", meaning: "Man and Hand" },
-  { latin: "Vita brevis, ars longa", meaning: "Life is short, art is long" },
-  { latin: "Per aspera ad astra", meaning: "Through hardships to the stars" },
-  { latin: "Carpe diem", meaning: "Seize the day" },
-  { latin: "In vino veritas", meaning: "In wine, there is truth" },
-  { latin: "Amor fati", meaning: "Love of fate" },
-  { latin: "Sapere aude", meaning: "Dare to know" },
-  { latin: "Ad astra per aspera", meaning: "To the stars through hardships" },
-  { latin: "Tempus fugit", meaning: "Time flies" },
-  { latin: "Alea iacta est", meaning: "The die is cast" },
-  { latin: "Ad fontes", meaning: "To the sources" },
-];
+const snapshot = [
+  { label: "Based in", value: "Jalisco, Mexico" },
+  { label: "Studying", value: "Computer Systems Engineering" },
+  { label: "Learning", value: "Japanese, currently N5" },
+  { label: "Outside work", value: "Photography and language study" },
+] as const;
 
-const sysInfo = [
-  { label: "Major", value: "Comp. Systems Eng." },
-  { label: "Location", value: "Jalisco, MX" },
-  { label: "Language", value: "Japanese (N5)" },
-  { label: "Hobbies", value: "Photography, language study" },
+const capabilities = [
+  {
+    title: "Backend architecture",
+    description:
+      "APIs, data flows, authentication, and the decisions that make a system understandable six months later.",
+    tools: "Node.js / Bun / TypeScript / Java",
+  },
+  {
+    title: "Product engineering",
+    description:
+      "Turning a rough idea into a focused product with a clear interface and a dependable foundation underneath.",
+    tools: "Next.js / React / SvelteKit / Tailwind CSS",
+  },
+  {
+    title: "Data and delivery",
+    description:
+      "Modeling information carefully, choosing practical infrastructure, and making deployment part of the design.",
+    tools: "MySQL / Drizzle ORM / Oracle Cloud",
+  },
+] as const;
+
+const principles = [
+  {
+    number: "01",
+    title: "Understand the system",
+    description:
+      "I trace a problem back to its constraints before reaching for a framework or a shortcut.",
+  },
+  {
+    number: "02",
+    title: "Make the structure visible",
+    description:
+      "Good software should be legible to the next person who has to change it.",
+  },
+  {
+    number: "03",
+    title: "Keep learning in public",
+    description:
+      "Language study, photography, and engineering all sharpen the same habit: paying attention.",
+  },
 ] as const;
 
 export default function About() {
-  const [phrase, setPhrase] = useState(phrases[0]);
-
-  const pickRandom = () => {
-    setPhrase(phrases[Math.floor(Math.random() * phrases.length)]);
-  };
-
   return (
-    <section className="max-w-6xl mx-auto px-6 py-10 space-y-14">
-      {/* Terminal header */}
-      <header className="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-4">
-        <div className="flex items-center gap-2 font-mono text-xs text-neutral-400">
-          <Terminal size={14} />
-          <span>DIR://ROOT/ABOUT_NODE</span>
-        </div>
-        <div className="font-mono text-[10px] text-neutral-400 dark:text-neutral-500 uppercase tracking-wider font-bold">
-          NODE_ID: SYS_01
-        </div>
+    <main className="mx-auto max-w-350 px-5 pb-32 pt-16 md:px-8 md:pt-20">
+      <header className="max-w-4xl border-b border-black/10 pb-12 dark:border-white/10 md:pb-16">
+        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-500 dark:text-neutral-400">
+          About Hector Morett
+        </p>
+        <h1 className="mt-7 max-w-4xl text-5xl font-semibold leading-[0.95] tracking-[-0.07em] text-neutral-950 sm:text-6xl md:text-8xl dark:text-white">
+          I build software systems that make complex work feel clear.
+        </h1>
+        <p className="mt-8 max-w-2xl text-base leading-7 text-neutral-600 dark:text-neutral-400 md:text-lg">
+          I am a Computer Systems Engineering student focused on backend
+          architecture and product engineering. I care about what happens
+          beneath the interface: the structure, decisions, and habits that make
+          software dependable.
+        </p>
       </header>
 
-      {/* Bio + Sidebar */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        {/* Left column */}
-        <div className="lg:col-span-7 space-y-8">
-          <div className="space-y-4">
-            <h2 className="text-sm font-mono text-blue-400 tracking-widest uppercase">
-              Exploratio & Evolutio
-            </h2>
-            <h3 className="text-4xl md:text-5xl font-bold text-black dark:text-white leading-tight">
-              Building Systems,{" "}
-              <span className="text-black/60 dark:text-zinc-400/80">
-                Learning Languages.
+      <section className="grid gap-12 border-b border-black/10 py-16 dark:border-white/10 md:grid-cols-[minmax(0,1.45fr)_minmax(260px,0.55fr)] md:gap-20 md:py-24">
+        <div className="max-w-3xl space-y-6 text-base leading-8 text-neutral-600 dark:text-neutral-400">
+          <h2 className="text-2xl font-semibold tracking-[-0.04em] text-neutral-950 dark:text-white md:text-3xl">
+            What I do
+          </h2>
+          <p>
+            I build the parts of a product that need to hold together: APIs,
+            authentication, data models, application logic, and the interfaces
+            that make those systems useful to people.
+          </p>
+          <p>
+            I am still early in my career, but I have a clear direction. I want
+            to work on software where careful thinking matters more than noise,
+            and where the result is simple to use because the underlying system
+            was designed well.
+          </p>
+        </div>
+
+        <dl className="border-t border-black/10 pt-5 dark:border-white/10">
+          {snapshot.map(({ label, value }) => (
+            <div
+              key={label}
+              className="grid grid-cols-[92px_1fr] gap-4 border-b border-black/10 py-4 dark:border-white/10"
+            >
+              <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
+                {label}
+              </dt>
+              <dd className="text-sm leading-5 text-neutral-800 dark:text-neutral-200">
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="border-b border-black/10 py-16 dark:border-white/10 md:py-24">
+        <div className="mb-10 max-w-xl md:mb-14">
+          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-500 dark:text-neutral-400">
+            Capabilities
+          </p>
+          <h2 className="mt-5 text-3xl font-semibold tracking-[-0.05em] text-neutral-950 sm:text-4xl dark:text-white">
+            Where I can contribute.
+          </h2>
+        </div>
+
+        <div className="grid gap-0 border-t border-black/10 dark:border-white/10 md:grid-cols-3 md:divide-x md:divide-black/10 md:dark:divide-white/10">
+          {capabilities.map((capability) => (
+            <article
+              key={capability.title}
+              className="border-b border-black/10 py-7 md:border-b-0 md:px-7 md:first:pl-0 md:last:pr-0 dark:border-white/10"
+            >
+              <h3 className="text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
+                {capability.title}
+              </h3>
+              <p className="mt-4 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+                {capability.description}
+              </p>
+              <p className="mt-7 font-mono text-[10px] uppercase tracking-[0.13em] text-neutral-400">
+                {capability.tools}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="grid gap-10 border-b border-black/10 py-16 dark:border-white/10 md:grid-cols-[minmax(220px,0.65fr)_minmax(0,2fr)] md:gap-20 md:py-24">
+        <div>
+          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-500 dark:text-neutral-400">
+            How I work
+          </p>
+          <h2 className="mt-5 max-w-xs text-3xl font-semibold tracking-[-0.05em] text-neutral-950 sm:text-4xl dark:text-white">
+            Curiosity, structure, practice.
+          </h2>
+        </div>
+
+        <div className="grid gap-8 md:grid-cols-3 md:gap-7">
+          {principles.map((principle) => (
+            <article key={principle.number}>
+              <span className="font-mono text-[10px] text-neutral-400">
+                {principle.number}
               </span>
-            </h3>
-          </div>
-
-          <div className="glass-card">
-            <div className="text-black/70 dark:text-white/70 leading-relaxed space-y-6">
-              <p>
-                I&apos;m Hector, a student of{" "}
-                <b>Computer Systems Engineering</b>. My main focus is software
-                development and backend architecture. Living independently has
-                pushed me to develop discipline and autonomy, both in my
-                personal life and in the way I approach learning.
+              <h3 className="mt-5 text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
+                {principle.title}
+              </h3>
+              <p className="mt-3 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+                {principle.description}
               </p>
-              <p>
-                My journey in programming is not just about writing code;
-                it&apos;s a search for structures. This same curiosity is what
-                drives me to study <b>Latin</b>, seeking the roots of Western
-                logic.
-              </p>
-              <p>
-                My long-term goal is to design systems that are not only
-                functional, but understandable, maintainable, and built with
-                intention.
-              </p>
-            </div>
-          </div>
-
-          {/* Pull quote */}
-          <div className="flex gap-4 p-5 rounded-2xl border-l-2 border-blue-500/30 bg-blue-500/5 dark:bg-blue-500/5">
-            <Quote size={16} className="text-blue-400 shrink-0 mt-1" />
-            <div>
-              <p className="text-sm text-neutral-600 dark:text-neutral-400 italic leading-relaxed">
-                &ldquo;My journey in programming is not just about writing code;
-                it&rsquo;s a search for structures.&rdquo;
-              </p>
-              <p className="text-[10px] font-mono text-neutral-400 mt-2 uppercase tracking-wider">
-                — Personal Manifesto
-              </p>
-            </div>
-          </div>
+            </article>
+          ))}
         </div>
+      </section>
 
-        {/* Right column */}
-        <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
-          {/* System Info */}
-          <div className="p-6 rounded-[24px] border border-black/5 dark:border-white/5 bg-white/40 dark:bg-neutral-900/20 backdrop-blur-2xl">
-            <div className="flex items-center gap-2 pb-3 mb-5 border-b border-black/5 dark:border-white/5">
-              <Terminal size={14} className="text-neutral-400" />
-              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 font-bold">
-                SYS_INFO
-              </span>
-            </div>
-
-            <div className="space-y-3.5 font-mono text-xs">
-              {sysInfo.map(({ label, value }) => (
-                <div
-                  key={label}
-                  className="flex items-baseline justify-between gap-4"
-                >
-                  <span className="text-neutral-400 uppercase tracking-wider text-[10px] shrink-0">
-                    {label}
-                  </span>
-                  <span className="text-neutral-800 dark:text-neutral-200 font-semibold text-right">
-                    {value}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Latin widget */}
-          <button
-            onClick={pickRandom}
-            className="w-full p-6 rounded-[24px] border border-black/5 dark:border-white/5 bg-gradient-to-br from-blue-500/5 to-purple-500/10 dark:from-blue-500/10 dark:to-purple-500/10 backdrop-blur-2xl text-center space-y-2 cursor-pointer hover:from-blue-500/10 hover:to-purple-500/20 dark:hover:from-blue-500/20 dark:hover:to-purple-500/20 transition-all duration-300 group"
-          >
-            <BookOpen size={14} className="text-neutral-400 mx-auto" />
-            <p className="text-lg font-bold text-neutral-900 dark:text-white font-serif italic">
-              &ldquo;{phrase.latin}&rdquo;
-            </p>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400">
-              {phrase.meaning}
-            </p>
-            <p className="text-[9px] font-mono text-neutral-400/60 uppercase tracking-wider mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
-              Click for another
-            </p>
-          </button>
+      <section className="flex flex-col gap-6 pt-16 md:flex-row md:items-end md:justify-between md:pt-20">
+        <div>
+          <h2 className="text-3xl font-semibold tracking-[-0.05em] text-neutral-950 sm:text-4xl dark:text-white">
+            Have a system to untangle?
+          </h2>
+          <p className="mt-4 max-w-xl text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+            I am interested in thoughtful products, backend problems, and teams
+            that care about the quality of the thing they are making.
+          </p>
         </div>
-      </div>
-
-      {/* Ad Fontes */}
-      <div className="space-y-5">
-        <div className="flex items-center gap-2 border-b border-black/5 dark:border-white/10 pb-4">
-          <BookOpen size={14} className="text-neutral-400" />
-          <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 font-bold">
-            AD_FONTES // Philosophy
-          </span>
-        </div>
-
-        <div className="glass-card">
-          <div className="text-black/70 dark:text-white/70 leading-relaxed space-y-6">
-            <p>
-              I tend to question systems by tracing them back to their origins.
-              Whether learning a language, studying software architecture, or
-              understanding a protocol, I prefer to explore the underlying logic
-              instead of memorizing abstractions.
-            </p>
-            <p>
-              This approach has shaped the way I learn and build: valuing strong
-              foundations, deliberate practice, and clarity over speed.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Tools / Stack */}
-      <div className="space-y-5">
-        <div className="flex items-center gap-2 border-b border-black/5 dark:border-white/10 pb-4">
-          <Terminal size={14} className="text-neutral-400" />
-          <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 font-bold">
-            SYSTEMS_AND_TOOLS
-          </span>
-        </div>
-
-        <ToolsGrid />
-      </div>
-    </section>
+        <Link
+          href="/contact"
+          className="group inline-flex h-12 w-fit items-center gap-2 rounded-full bg-neutral-950 px-6 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 active:translate-y-px dark:bg-white dark:text-neutral-950"
+        >
+          Start a conversation
+          <ArrowUpRight
+            size={15}
+            className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
+        </Link>
+      </section>
+    </main>
   );
 }

@@ -33,12 +33,22 @@ export async function generateMetadata({
     where: eq(posts.slug, slug),
   });
 
+  if (!post || !post.published) {
+    notFound();
+  }
+
   return {
-    title: `${post?.title} | Blog`,
-    description:
-      post?.description || post?.excerpt || "Software development articles.",
+    title: post.title,
+    description: post.description || post.excerpt || "Software development articles.",
+    alternates: {
+      canonical: `/blog/${post.slug}`,
+    },
     openGraph: {
-      images: post?.coverImage ? [post.coverImage] : [],
+      type: "article",
+      title: post.title,
+      description: post.description || post.excerpt || "Software development articles.",
+      url: `/blog/${post.slug}`,
+      images: post.coverImage ? [post.coverImage] : [],
     },
   };
 }
@@ -102,12 +112,13 @@ export default async function BlogPostPage({
       "@id": `https://ttomer.vercel.app/blog/${post.slug}`,
     },
   };
+  const jsonLdString = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 
   return (
     <article className="max-w-6xl mx-auto px-6 py-10 space-y-10">
       <script
         type="application/json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString }}
       />
 
       {/* Terminal header */}

@@ -15,11 +15,23 @@ export default function NowPlaying() {
   );
 
   useEffect(() => {
-    fetch("/api/now-playing")
-      .then((res) => res.json())
+    if (isHidden) return;
+
+    const controller = new AbortController();
+
+    fetch("/api/now-playing", { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error("Now playing request failed");
+        return res.json();
+      })
       .then(setData)
-      .catch(() => setData(null));
-  }, []);
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        setData(null);
+      });
+
+    return () => controller.abort();
+  }, [isHidden]);
 
   return (
     <AnimatePresence mode="wait">
@@ -44,7 +56,6 @@ export default function NowPlaying() {
                 width={48}
                 height={48}
                 placeholder="empty"
-                unoptimized
               />
             ) : (
               <Music className="w-5 h-5 text-blue-400/80" />

@@ -1,173 +1,156 @@
-import { cn } from "@/lib/utils";
-import { works } from "@/lib/works";
-import { ArrowUpRight, Folder, Github, Globe, Terminal } from "lucide-react";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { works } from "@/lib/works";
 
 export const metadata: Metadata = {
   title: "Projects & Works",
   description:
-    "A showcase of my software development projects, technical architecture, and open-source contributions.",
+    "A selection of software projects, products, and systems built by Hector Morett.",
+  alternates: { canonical: "/works" },
   keywords: [
-    "Full Stack Projects",
-    "React Portfolio",
+    "Software Projects",
+    "Backend Architecture",
     "Next.js Applications",
-    "Software Engineering",
+    "TypeScript Projects",
   ],
 };
 
-function getColSpan(accent: string) {
-  const match = accent.match(/col-span-(\d+)/);
-  if (match) return `md:col-span-${match[1]}`;
-  return "md:col-span-1";
-}
-
-function cleanGradient(accent: string) {
-  return accent.replace(/col-span-\d+\s*/g, "");
-}
-
-function ProjectIcon({ to }: { to?: string }) {
-  switch (to) {
-    case "github":
-      return <Github size={16} />;
-    case "website":
-      return <Globe size={16} />;
-    default:
-      return <Folder size={16} />;
-  }
-}
-
 export default function Works() {
   return (
-    <section className="max-w-7xl mx-auto px-6 py-10 space-y-8">
-      <header className="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-4">
-        <div className="flex items-center gap-2 font-mono text-xs text-neutral-400">
-          <Terminal size={14} />
-          <span>DIR://ROOT/PROJECT_INDEX</span>
-        </div>
-        <div className="font-mono text-[10px] text-neutral-400 dark:text-neutral-500 uppercase tracking-wider font-bold">
-          Active_Nodes: [ {works.length} ]
-        </div>
+    <main className="mx-auto max-w-350 px-5 pb-32 pt-16 md:px-8 md:pt-20">
+      <header className="max-w-4xl border-b border-black/10 pb-12 dark:border-white/10 md:pb-16">
+        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-500 dark:text-neutral-400">
+          Selected work
+        </p>
+        <h1 className="mt-7 max-w-4xl text-5xl font-semibold leading-[0.95] tracking-[-0.07em] text-neutral-950 sm:text-6xl md:text-8xl dark:text-white">
+          Software built to be useful.
+        </h1>
+        <p className="mt-8 max-w-2xl text-base leading-7 text-neutral-600 dark:text-neutral-400 md:text-lg">
+          A mix of products, tools, and experiments across backend systems,
+          product engineering, and the interfaces that bring them to life.
+        </p>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-        {works.map((work) => {
+      <section
+        aria-label="Project archive"
+        className="grid gap-5 pt-12 md:grid-cols-2 md:pt-16"
+      >
+        {works.map((work, index) => {
           const isWIP = work.name === "Work In Progress";
-          const isExternal =
-            work.link?.href && !work.link.href.startsWith("/");
+          const isFeatured = index === 0;
+          const href = work.link?.href;
+          const to = work.link?.to;
+          const isExternal = href?.startsWith("http") ?? false;
+          const cardClassName = `group overflow-hidden rounded-2xl border transition-transform duration-500 ${
+            isFeatured ? "md:col-span-2" : "md:col-span-1"
+          } ${
+            isWIP
+              ? "border-dashed border-black/15 dark:border-white/15"
+              : "border-black/10 hover:-translate-y-1 dark:border-white/10"
+          }`;
 
-          return (
-            <div
-              key={work.name}
-              className={cn(
-                "group relative rounded-[24px] border transition-all duration-300 overflow-hidden flex flex-col",
-                "bg-white/40 dark:bg-neutral-900/20 backdrop-blur-sm",
-                getColSpan(work.accent),
-                isWIP
-                  ? "border-dashed border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/20"
-                  : "border-black/5 dark:border-white/5 hover:border-black/10 dark:hover:border-white/10 hover:bg-white/60 dark:hover:bg-neutral-900/40",
-              )}
-            >
-              {!isWIP && (
+          const cardContent = (
+            <>
+              {work.image ? (
                 <div
-                  className={cn("h-5 w-full shrink-0", cleanGradient(work.accent))}
-                />
-              )}
-
-              {work.image && (
-                <div className="relative w-full aspect-video shrink-0 overflow-hidden">
+                  className={`relative overflow-hidden border-b border-black/10 bg-neutral-100 dark:border-white/10 dark:bg-neutral-950 ${
+                    isFeatured ? "aspect-2/1" : "aspect-4/3"
+                  }`}
+                >
                   <Image
                     src={work.image}
-                    alt={work.name}
+                    alt={`${work.name} project preview`}
                     fill
-                    className="object-cover"
+                    className="object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                    unoptimized={work.image.endsWith(".svg")}
                   />
+                </div>
+              ) : (
+                <div className="flex aspect-[2.2/1] items-end border-b border-dashed border-black/10 bg-neutral-100 p-6 dark:border-white/10 dark:bg-neutral-900">
+                  <span className="font-mono text-xs text-neutral-500 dark:text-neutral-400">
+                    In progress
+                  </span>
                 </div>
               )}
 
-              <div className="p-6 flex-1 flex flex-col gap-4">
-                {/* Header */}
-                <div className="flex items-start justify-between gap-3">
-                  <h3
-                    className={cn(
-                      "font-bold text-neutral-900 dark:text-white",
-                      isWIP ? "text-lg text-neutral-400" : "text-xl",
-                    )}
-                  >
-                    {work.name}
-                  </h3>
+              <div className="flex flex-col gap-6 bg-white/35 p-6 dark:bg-white/4 md:p-7">
+                <div className="flex items-start justify-between gap-6">
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
+                      {work.roles?.join(" / ") || "Personal project"}
+                    </p>
+                    <h2 className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-neutral-950 dark:text-white">
+                      {work.name}
+                    </h2>
+                  </div>
                   {!isWIP && (
-                    <div className="shrink-0 p-2 rounded-xl bg-black/5 dark:bg-white/5 text-neutral-400">
-                      <ProjectIcon to={work.link?.to} />
-                    </div>
+                    <ArrowUpRight
+                      size={18}
+                      className="shrink-0 text-neutral-400 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
+                    />
                   )}
                 </div>
 
-                {/* Roles */}
-                {work.roles && work.roles.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5">
-                    {work.roles.map((role) => (
-                      <span
-                        key={role}
-                        className="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 font-mono text-[10px] font-medium text-neutral-500 dark:text-neutral-400"
-                      >
-                        {role}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                {/* Description */}
-                <p
-                  className={cn(
-                    "text-sm leading-relaxed flex-1",
-                    isWIP
-                      ? "text-neutral-400 dark:text-neutral-500 italic"
-                      : "text-neutral-600 dark:text-neutral-400",
-                  )}
-                >
+                <p className="max-w-2xl text-sm leading-6 text-neutral-500 dark:text-neutral-400">
                   {work.description}
                 </p>
 
-                {/* Stack tags */}
-                {work.stack.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 pt-2 mt-auto">
-                    {work.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/5 font-mono text-[10px] text-neutral-500 dark:text-neutral-400"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                {/* Action */}
-                {work.link ? (
-                  <Link
-                    href={work.link.href}
-                    target={isExternal ? "_blank" : undefined}
-                    rel={isExternal ? "noopener noreferrer" : undefined}
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-blue-500 hover:text-blue-400 transition-colors group/link mt-2"
-                  >
-                    View Project
-                    <ArrowUpRight
-                      size={12}
-                      className="transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-                    />
-                  </Link>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-400/60 mt-2">
-                    Coming soon
-                  </span>
-                )}
+                <div className="flex flex-wrap gap-x-4 gap-y-2 border-t border-black/10 pt-4 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400 dark:border-white/10">
+                  {work.stack.length > 0 ? (
+                    work.stack.map((tech) => <span key={tech}>{tech}</span>)
+                  ) : (
+                    <span>New work in progress</span>
+                  )}
+                </div>
               </div>
-            </div>
+            </>
+          );
+
+          if (!href) {
+            return (
+              <article key={work.name} className={cardClassName}>
+                {cardContent}
+              </article>
+            );
+          }
+
+          return (
+            <Link
+              key={work.name}
+              href={href}
+              target={isExternal ? "_blank" : undefined}
+              rel={isExternal ? "noopener noreferrer" : undefined}
+              className={cardClassName}
+            >
+              {cardContent}
+            </Link>
           );
         })}
-      </div>
-    </section>
+      </section>
+
+      <section className="mt-24 border-t border-black/10 pt-10 dark:border-white/10 md:mt-32 md:flex md:items-end md:justify-between md:gap-10">
+        <div>
+          <h2 className="text-3xl font-semibold tracking-[-0.05em] text-neutral-950 sm:text-4xl dark:text-white">
+            Have a problem worth solving?
+          </h2>
+          <p className="mt-4 max-w-xl text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+            I am interested in thoughtful products and the systems that make
+            them work.
+          </p>
+        </div>
+        <Link
+          href="/contact"
+          className="group mt-7 inline-flex h-12 w-fit items-center gap-2 rounded-full bg-neutral-950 px-6 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 active:translate-y-px dark:bg-white dark:text-neutral-950 md:mt-0"
+        >
+          Start a conversation
+          <ArrowUpRight
+            size={15}
+            className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
+        </Link>
+      </section>
+    </main>
   );
 }

@@ -1,14 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { cn } from "@/lib/utils";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import Link from "next/link";
-import { ArrowRight, BookMarked, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import LiquidChrome from "./LiquidChrome";
 
 const roles = ["software", "backend"];
+const heroChromeColor: [number, number, number] = [0.12, 0.14, 0.16];
 
 export default function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
+  const roleRef = useRef<HTMLSpanElement>(null);
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
@@ -18,135 +21,126 @@ export default function Hero() {
     return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    if (!roleRef.current) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const context = gsap.context(() => {
+      gsap.fromTo(
+        roleRef.current,
+        { y: reduceMotion ? 0 : 10, opacity: reduceMotion ? 1 : 0 },
+        { y: 0, opacity: 1, duration: reduceMotion ? 0 : 0.35, ease: "power3.out" },
+      );
+    }, roleRef);
+
+    return () => context.revert();
+  }, [roleIndex]);
+
+  useEffect(() => {
+    if (!heroRef.current) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const context = gsap.context(() => {
+      gsap.from("[data-hero-reveal]", {
+        y: reduceMotion ? 0 : 28,
+        duration: reduceMotion ? 0 : 0.8,
+        stagger: reduceMotion ? 0 : 0.08,
+        ease: "power3.out",
+        clearProps: "transform",
+      });
+    }, heroRef);
+
+    return () => context.revert();
+  }, []);
+
+
+
   return (
-    <section className="relative min-h-[75vh] flex items-center justify-center px-4 py-12">
-      {/* Glow orbs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          className="absolute -top-40 -right-40 w-120 h-120 rounded-full bg-blue-500/10 blur-[150px]"
-          animate={{ scale: [1, 1.15, 1], rotate: [0, 30, 0] }}
-          transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-        />
-        <motion.div
-          className="absolute -bottom-40 -left-40 w-120 h-120 rounded-full bg-purple-500/10 blur-[150px]"
-          animate={{ scale: [1.15, 1, 1.15], rotate: [0, -30, 0] }}
-          transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
-        />
-      </div>
-
-      {/* Main glass card */}
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className={cn(
-          "relative w-full max-w-5xl p-8 md:p-14 lg:p-16 rounded-[32px]",
-          "border border-black/5 dark:border-white/10",
-          "bg-white/60 dark:bg-neutral-900/30",
-          "backdrop-blur-3xl",
-          "shadow-[0_16px_70px_-15px_rgba(0,0,0,0.3)]",
-          "overflow-hidden",
-        )}
-      >
-        {/* Status */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15, duration: 0.4 }}
-          className="flex items-center gap-2.5 mb-8 md:mb-10"
+    <section
+      ref={heroRef}
+      className="relative mx-auto grid min-h-[calc(100dvh-72px)] max-w-350 grid-cols-1 items-center gap-14 px-5 py-20 md:grid-cols-[minmax(0,1.12fr)_minmax(320px,0.88fr)] md:gap-16 md:px-8 md:py-24 lg:gap-24"
+    >
+      <div className="relative z-10 max-w-3xl">
+        <p
+          data-hero-reveal
+          className="mb-7 font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-500 dark:text-neutral-400"
         >
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 animate-ping opacity-75" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+          // software engineer
+        </p>
+
+        <h1
+          data-hero-reveal
+          className="max-w-5xl text-6xl font-semibold leading-[0.88] tracking-[-0.075em] text-neutral-950 sm:text-7xl md:text-8xl lg:text-[8.5rem] dark:text-white"
+        >
+          Hector Morett
+        </h1>
+
+        <div
+          data-hero-reveal
+          className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-2xl font-light tracking-[-0.04em] text-neutral-600 sm:text-3xl md:mt-10 md:text-4xl dark:text-neutral-300"
+        >
+          <span>I build</span>
+          <span className="font-medium text-neutral-950 dark:text-white">
+            <span ref={roleRef} className="inline-block">
+              {roles[roleIndex]}
+            </span>{" "}
+            systems.
           </span>
-          <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-emerald-500/90">
-            System Status: Active / Open for Collaborations
-          </span>
-        </motion.div>
+        </div>
 
-        {/* Name */}
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.5 }}
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-black dark:text-white leading-[0.88]"
+        <p
+          data-hero-reveal
+          className="mt-7 max-w-xl text-sm leading-7 text-neutral-500 dark:text-neutral-400 md:text-base"
         >
-          Hector
-          <br />
-          Morett
-        </motion.h1>
+          I design durable backend architecture and focused digital products with
+          clean systems underneath.
+        </p>
 
-        {/* Role carousel */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-          className="flex flex-wrap items-baseline gap-2 mt-4 md:mt-6 text-2xl md:text-4xl lg:text-5xl font-light tracking-tight"
-        >
-          <span className="text-black/70 dark:text-white/80">I build</span>
-          <span className="inline-flex items-center bg-current/10 rounded-xl px-3 py-1 relative overflow-hidden min-w-[120px] justify-center">
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={roles[roleIndex]}
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -20, opacity: 0 }}
-                transition={{ duration: 0.25, ease: "easeInOut" }}
-                className="text-black dark:text-white font-semibold"
-              >
-                {roles[roleIndex]}
-              </motion.span>
-            </AnimatePresence>
-          </span>
-          <span className="text-black/70 dark:text-white/80">systems.</span>
-        </motion.div>
-
-        {/* Tagline */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.5 }}
-          className="mt-6 md:mt-8 text-sm md:text-base text-black/60 dark:text-white/60 max-w-xl leading-relaxed"
-        >
-          Designing and building with intention — focused on backend
-          architecture, clean systems, and strong foundations.
-        </motion.p>
-
-        {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.5 }}
-          className="flex flex-wrap items-center gap-3 mt-8"
-        >
+        <div data-hero-reveal className="mt-9 flex flex-wrap items-center gap-5">
           <Link
             href="/works"
-            className="group h-11 px-6 rounded-xl bg-neutral-900 dark:bg-white text-white dark:text-black text-sm font-semibold flex items-center gap-2 transition-all hover:opacity-90 shadow-md"
+            className="group inline-flex h-12 items-center gap-2 rounded-full bg-neutral-950 px-6 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 active:translate-y-px dark:bg-white dark:text-neutral-950"
           >
-            <Sparkles size={14} />
-            View my work
-            <ArrowRight
-              size={14}
-              className="transition-transform group-hover:translate-x-0.5"
-            />
+            View work
+            <ArrowUpRight size={15} strokeWidth={1.8} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
-
           <Link
             href="/contact"
-            className="group h-11 px-6 rounded-xl border border-black/10 dark:border-white/10 text-sm font-semibold text-neutral-700 dark:text-neutral-300 flex items-center gap-2 transition-all hover:bg-black/5 dark:hover:bg-white/5"
+            className="group inline-flex h-12 items-center gap-2 border-b border-neutral-400 text-sm font-medium text-neutral-700 transition-colors hover:border-neutral-950 hover:text-neutral-950 dark:border-neutral-600 dark:text-neutral-300 dark:hover:border-white dark:hover:text-white"
           >
-            Get in touch
+            Start a conversation
+            <ArrowUpRight size={15} strokeWidth={1.8} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
+        </div>
+      </div>
 
-          <Link
-            href="/blog"
-            className="group h-11 px-4 rounded-xl text-xs font-mono font-bold text-neutral-400 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1.5 transition-all uppercase tracking-wider"
-          >
-            <BookMarked size={13} />
-            Read the blog
-          </Link>
-        </motion.div>
-      </motion.div>
+      <div
+        data-hero-reveal
+        className="relative isolate min-h-97.5 overflow-hidden border border-black/15 bg-neutral-950 shadow-[0_24px_80px_-35px_rgba(0,0,0,0.7)] dark:border-white/15 md:min-h-130"
+        aria-label="Interactive liquid chrome visual"
+      >
+        <LiquidChrome
+          className="absolute inset-0"
+          baseColor={heroChromeColor}
+          speed={0.16}
+          amplitude={0.2}
+          frequencyX={2.5}
+          frequencyY={3.5}
+          interactive
+        />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(5,7,10,0.82)_100%)]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-5 md:p-7">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">
+              Current focus
+            </p>
+            <p className="mt-2 max-w-68 text-sm leading-6 text-white/90">
+              Backend architecture, clean systems, strong foundations.
+            </p>
+          </div>
+          <span className="font-mono text-[10px] text-white/40">01</span>
+        </div>
+      </div>
     </section>
   );
 }

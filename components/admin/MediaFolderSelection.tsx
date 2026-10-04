@@ -31,6 +31,7 @@ export default function MediaFolderSection({
         folderKey,
         file.name,
         file.type,
+        file.size,
       );
 
       if (!tokenResponse.success || !tokenResponse.signedUrl) {

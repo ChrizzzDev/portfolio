@@ -1,12 +1,11 @@
 import Hero from "@/components/Hero";
 import { db } from "@/lib/db/database";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, FileCode, Terminal } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Terminal } from "lucide-react";
 import Link from "next/link";
 import { works } from "@/lib/works";
-import { cn } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function Home() {
   const latestPosts = await db.query.posts.findMany({
@@ -21,33 +20,48 @@ export default async function Home() {
   });
 
   return (
-    <div className="space-y-24 pb-32">
+    <div className="space-y-16 pb-32">
       <Hero />
 
-      {/* LATEST INSIGHTS */}
       {latestPosts.length > 0 && (
-        <section className="max-w-6xl mx-auto px-6 space-y-6">
-          <div className="flex items-center justify-between dark:border-white/10 pb-4">
-            <div className="flex items-center gap-2 font-mono text-xs text-neutral-400">
-              <FileCode size={14} />
-              <span>LATEST_INSIGHTS</span>
-              <span className="text-neutral-300 dark:text-neutral-700">
-                [{postCount.length}]
-              </span>
-            </div>
-            <Link
-              href="/blog"
-              className="group text-[10px] font-mono uppercase tracking-wider text-neutral-400 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1 transition-colors"
-            >
-              View All
-              <ArrowRight
-                size={10}
-                className="transition-transform group-hover:translate-x-0.5"
-              />
-            </Link>
-          </div>
+        <section
+          aria-labelledby="latest-writing-heading"
+          className="mx-auto max-w-350 px-5 md:px-8"
+        >
+          <div className="grid gap-10 border-t border-black/10 pt-8 dark:border-white/10 md:grid-cols-[minmax(220px,0.65fr)_minmax(0,2fr)] md:gap-16 md:pt-10 lg:gap-24">
+            <div className="flex flex-col justify-between gap-8">
+              <div>
+                <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400">
+                  <span>Latest writing</span>
+                  <span className="text-neutral-300 dark:text-neutral-700">
+                    {postCount.length}
+                  </span>
+                </div>
+                <h2
+                  id="latest-writing-heading"
+                  className="mt-5 max-w-xs text-3xl font-semibold tracking-[-0.05em] text-neutral-950 sm:text-4xl dark:text-white"
+                >
+                  Notes from the systems layer.
+                </h2>
+                <p className="mt-5 max-w-sm text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+                  Essays on backend architecture, product engineering, and the
+                  choices that keep software dependable.
+                </p>
+              </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <Link
+                href="/blog"
+                className="group inline-flex w-fit items-center gap-2 border-b border-neutral-400 pb-2 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-950 hover:text-neutral-950 dark:border-neutral-600 dark:text-neutral-300 dark:hover:border-white dark:hover:text-white"
+              >
+                Browse all writing
+                <ArrowRight
+                  size={13}
+                  className="transition-transform group-hover:translate-x-1"
+                />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {latestPosts.map((post) => {
               const coverImage =
                 post.coverImage ||
@@ -64,7 +78,6 @@ export default async function Home() {
                       alt={post.title}
                       fill
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      unoptimized
                     />
                   </div>
                   <div className="p-5 space-y-3">
@@ -114,91 +127,120 @@ export default async function Home() {
                 </Link>
               );
             })}
+            </div>
           </div>
         </section>
       )}
 
-      {/* SELECTED DEPLOYMENTS */}
-      <section className="max-w-6xl mx-auto px-6 space-y-6">
-        <div className="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-4">
-          <div className="flex items-center gap-2 font-mono text-xs text-neutral-400">
-            <Terminal size={14} />
-            <span>SELECTED_DEPLOYMENTS</span>
-          </div>
-          <Link
-            href="/works"
-            className="group text-[10px] font-mono uppercase tracking-wider text-neutral-400 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1 transition-colors"
-          >
-            View All
-            <ArrowRight
-              size={10}
-              className="transition-transform group-hover:translate-x-0.5"
-            />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {works.slice(0, 3).map((work) => (
-            <div
-              key={work.name}
-              className={cn(
-                "group p-6 rounded-2xl border border-black/5 dark:border-white/5 bg-black/1 dark:bg-white/1 hover:bg-black/2 dark:hover:bg-white/2 transition-all backdrop-blur-sm",
-                work.link && "cursor-pointer",
-              )}
-            >
-              <div className="flex items-center gap-2 mb-3">
-                <span className="font-mono text-[10px] text-neutral-400 uppercase tracking-wider">
-                  {work.stack.join(" • ") || "stack_undefined"}
-                </span>
+      <section
+        aria-labelledby="selected-work-heading"
+        className="mx-auto max-w-350 px-5 md:px-8"
+      >
+        <div className="grid gap-10 border-t border-black/10 pt-8 dark:border-white/10 md:grid-cols-[minmax(220px,0.65fr)_minmax(0,2fr)] md:gap-16 md:pt-10 lg:gap-24">
+          <div className="flex flex-col justify-between gap-8">
+            <div>
+              <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400">
+                <Terminal size={13} strokeWidth={1.7} />
+                <span>Selected work</span>
               </div>
-              <h3 className="text-lg font-bold text-neutral-900 dark:text-white">
-                {work.name}
-              </h3>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-2 leading-relaxed">
-                {work.description}
+              <h2
+                id="selected-work-heading"
+                className="mt-5 max-w-xs text-3xl font-semibold tracking-[-0.05em] text-neutral-950 sm:text-4xl dark:text-white"
+              >
+                Systems made useful.
+              </h2>
+              <p className="mt-5 max-w-sm text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+                A few products, tools, and platforms shaped from the backend up.
               </p>
-              {work.link && (
-                <Link
-                  href={work.link.href}
-                  target="_blank"
-                  className="inline-flex items-center gap-1 mt-5 text-xs font-mono text-blue-500 hover:text-blue-400 transition-colors group/link"
-                >
-                  Explore project
-                  <ArrowRight
-                    size={10}
-                    className="transition-transform group-hover/link:translate-x-0.5"
-                  />
-                </Link>
-              )}
             </div>
-          ))}
+
+            <Link
+              href="/works"
+              className="group inline-flex w-fit items-center gap-2 border-b border-neutral-400 pb-2 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-950 hover:text-neutral-950 dark:border-neutral-600 dark:text-neutral-300 dark:hover:border-white dark:hover:text-white"
+            >
+              View all work
+              <ArrowRight
+                size={13}
+                className="transition-transform group-hover:translate-x-1"
+              />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {works.slice(0, 3).map((work) => {
+              const href = work.link?.href || "/works";
+              const isExternal = href.startsWith("http");
+
+              return (
+                <Link
+                  key={work.name}
+                  href={href}
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noreferrer" : undefined}
+                  className="group overflow-hidden rounded-2xl border border-black/10 bg-white/40 transition-transform hover:-translate-y-1 dark:border-white/10 dark:bg-white/4"
+                >
+                  <div className="relative aspect-4/3 overflow-hidden border-b border-black/10 bg-neutral-100 dark:border-white/10 dark:bg-neutral-950">
+                    {work.image ? (
+                      <Image
+                        src={work.image}
+                        alt={`${work.name} project preview`}
+                        fill
+                        className="object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                      />
+                    ) : (
+                      <div className="flex h-full items-end bg-neutral-900 p-5 text-white">
+                        <span className="font-mono text-xs">Work in progress</span>
+                      </div>
+                    )}
+                  </div>
+                  <div className="p-5">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <h3 className="text-base font-semibold tracking-tight text-neutral-950 dark:text-white">
+                          {work.name}
+                        </h3>
+                        <p className="mt-2 text-xs leading-5 text-neutral-500 dark:text-neutral-400">
+                          {work.description}
+                        </p>
+                      </div>
+                      <ArrowUpRight
+                        size={15}
+                        className="mt-0.5 shrink-0 text-neutral-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      />
+                    </div>
+                    <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400">
+                      {work.stack.join(" / ") || "In progress"}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="max-w-3xl mx-auto px-6">
-        <div className="relative p-8 md:p-12 rounded-[32px] border border-black/5 dark:border-white/10 bg-white/40 dark:bg-neutral-900/20 backdrop-blur-2xl text-center space-y-4 overflow-hidden">
-          <div className="absolute -top-20 -right-20 w-60 h-60 bg-blue-500/5 blur-[100px] rounded-full" />
-          <div className="absolute -bottom-20 -left-20 w-60 h-60 bg-purple-500/5 blur-[100px] rounded-full" />
-
-          <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-neutral-400 relative">
-            COLLABORATION_SIGNAL
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-black dark:text-white relative">
-            Let&apos;s build something together.
-          </h2>
-          <p className="text-sm text-neutral-500 dark:text-neutral-400 max-w-md mx-auto relative">
-            Whether you have a project in mind or just want to connect — I&apos;m
-            always open to interesting conversations.
-          </p>
+      <section className="mx-auto max-w-350 px-5 md:px-8">
+        <div className="grid gap-8 rounded-2xl bg-neutral-950 px-6 py-10 text-white dark:bg-white dark:text-neutral-950 md:grid-cols-[1fr_auto] md:items-end md:px-10 md:py-12">
+          <div className="max-w-2xl">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50 dark:text-neutral-500">
+              Open to thoughtful collaborations
+            </p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-4xl md:text-5xl">
+              Have something worth building?
+            </h2>
+            <p className="mt-4 max-w-lg text-sm leading-6 text-white/60 dark:text-neutral-600">
+              Tell me what you are working on. I am always interested in clear
+              problems, ambitious products, and solid engineering.
+            </p>
+          </div>
           <Link
             href="/contact"
-            className="group inline-flex h-11 px-6 rounded-xl bg-neutral-900 dark:bg-white text-white dark:text-black text-sm font-semibold items-center gap-2 transition-all hover:opacity-90 shadow-md relative mt-2"
+            className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-neutral-950 transition-transform hover:-translate-y-0.5 active:translate-y-px dark:bg-neutral-950 dark:text-white"
           >
             Start a conversation
-            <ArrowRight
-              size={14}
-              className="transition-transform group-hover:translate-x-0.5"
+            <ArrowUpRight
+              size={15}
+              className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             />
           </Link>
         </div>

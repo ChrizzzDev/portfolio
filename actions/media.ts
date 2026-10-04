@@ -11,6 +11,16 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { revalidatePath } from "next/cache";
 import { v4 as uuidv4 } from "uuid";
 
+const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+const allowedFolders = new Set(["covers", "embedded"]);
+const allowedImageTypes = new Set([
+  "image/avif",
+  "image/gif",
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+]);
+
 const s3Client = new S3Client({
   region: "auto",
   endpoint: process.env.R2_ENDPOINT,
@@ -101,12 +111,30 @@ export async function getPresignedUploadUrl(
   folderName: string,
   fileName: string,
   fileType: string,
+  fileSize: number,
 ) {
   try {
+    await requireSession();
+
+    if (!allowedFolders.has(folderName)) {
+      return { success: false, error: "Upload folder is not allowed" };
+    }
+
+    if (!allowedImageTypes.has(fileType)) {
+      return { success: false, error: "Only supported image files may be uploaded" };
+    }
+
+    if (!Number.isSafeInteger(fileSize) || fileSize <= 0 || fileSize > MAX_UPLOAD_BYTES) {
+      return { success: false, error: "Image size must be between 1 byte and 10 MB" };
+    }
+
+    if (!fileName.trim()) {
+      return { success: false, error: "A file name is required" };
+    }
+
     const uniqueId = uuidv4();
-    const cleanFolder = folderName.replace(/[^a-zA-Z0-9_-]/g, "");
     const sanitizedName = fileName.replace(/[^a-zA-Z0-9.-]/g, "_");
-    const key = `${cleanFolder}/${uniqueId}-${sanitizedName}`;
+    const key = `${folderName}/${uniqueId}-${sanitizedName}`;
 
     const command = new PutObjectCommand({
       Bucket: process.env.R2_BUCKET_NAME,
